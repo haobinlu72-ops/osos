@@ -1,0 +1,76 @@
+----------------
+IN: 
+0x0000000000800092:  00000073          ecall           
+
+OP:
+ ld_i32 tmp0,env,$0xfffffffffffffff0
+ movi_i32 tmp1,$0x0
+ brcond_i32 tmp0,tmp1,lt,$L0
+
+ ---- 0000000000800092
+ movi_i64 pc,$0x800092
+ movi_i32 tmp0,$0x8
+ call raise_exception,$0x8,$0,env,tmp0
+ exit_tb $0x0
+ set_label $L0
+ exit_tb $0x7ffff5000043
+
+----------------
+IN: 
+0xffffffffc0200dfa:  10200073          sret            
+
+OP:
+ ld_i32 tmp0,env,$0xfffffffffffffff0
+ movi_i32 tmp1,$0x0
+ brcond_i32 tmp0,tmp1,lt,$L0
+
+ ---- ffffffffc0200dfa
+ movi_i64 pc,$0xffffffffc0200dfa
+ call sret,$0x0,$1,pc,env,pc
+ exit_tb $0x0
+ set_label $L0
+ exit_tb $0x7ffff5000043
+
+----------------
+IN: 
+0x0000000000800096:  2501              sext.w          a0,a0
+0x0000000000800098:  8082              ret             
+
+OP:
+ ld_i32 tmp0,env,$0xfffffffffffffff0
+ movi_i32 tmp1,$0x0
+ brcond_i32 tmp0,tmp1,lt,$L0
+
+ ---- 0000000000800096
+ movi_i64 pc,$0x800096
+ movi_i32 tmp0,$0x10002
+ call raise_exception,$0x8,$0,env,tmp0
+ set_label $L0
+ exit_tb $0x7ffff5011bc3
+
+----------------
+IN: 
+0x0000000000800096:  2501              sext.w          a0,a0
+0x0000000000800098:  8082              ret             
+
+OP:
+ ld_i32 tmp0,env,$0xfffffffffffffff0
+ movi_i32 tmp1,$0x0
+ brcond_i32 tmp0,tmp1,lt,$L0
+
+ ---- 0000000000800096
+ mov_i64 tmp2,a0
+ movi_i64 tmp3,$0x0
+ add_i64 tmp2,tmp2,tmp3
+ ext32s_i64 tmp2,tmp2
+ mov_i64 a0,tmp2
+
+ ---- 0000000000800098
+ mov_i64 pc,ra
+ movi_i64 tmp3,$0xfffffffffffffffe
+ and_i64 pc,pc,tmp3
+ call lookup_tb_ptr,$0x6,$1,tmp3,env
+ goto_ptr tmp3
+ set_label $L0
+ exit_tb $0x7ffff5000043
+

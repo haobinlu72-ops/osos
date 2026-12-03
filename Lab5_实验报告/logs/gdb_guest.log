@@ -1,0 +1,44 @@
+The target architecture is set to "riscv:rv64".
+add symbol table from file "obj/__user_hello.out"
+0x0000000000001000 in ?? ()
+Hardware assisted breakpoint 1 at 0x800092: file user/libs/syscall.c, line 12.
+
+Breakpoint 1, syscall (arg4=0, arg3=0, arg2=0, arg1=0, num=18) at user/libs/syscall.c:12
+12	    asm volatile ("ecall" : "+r"(a0) : "r"(a1), "r"(a2), "r"(a3), "r"(a4) : "memory");
+GUEST before ECALL
+=> 0x800092 <sys_getpid+10>:	ecall
+pc             0x800092	0x800092 <sys_getpid+10>
+a0             0x12	18
+Hardware assisted breakpoint 2 at 0xffffffffc0200d34: file kern/trap/trapentry.S, line 119.
+
+Breakpoint 2, __alltraps () at kern/trap/trapentry.S:119
+119	    SAVE_ALL
+GUEST trap entry after ECALL
+=> 0xffffffffc0200d34 <__alltraps>:	csrrw	sp,sscratch,sp
+$1 = 0x8
+$2 = 0x800092
+Hardware assisted breakpoint 3 at 0xffffffffc0205f5e: file kern/syscall/syscall.c, line 76.
+
+Breakpoint 3, syscall () at kern/syscall/syscall.c:76
+76	    struct trapframe *tf = current->tf;
+GUEST syscall TrapFrame after epc increment
+$3 = 0x8
+$4 = 0x800096
+$5 = 0x12
+Hardware assisted breakpoint 4 at 0xffffffffc0200dfa: file kern/trap/trapentry.S, line 130.
+
+Breakpoint 4, __trapret () at kern/trap/trapentry.S:130
+130	    sret
+GUEST before SRET
+=> 0xffffffffc0200dfa <__trapret+86>:	sret
+pc             0xffffffffc0200dfa	0xffffffffc0200dfa <__trapret+86>
+a0             0x2	2
+Hardware assisted breakpoint 5 at 0x800096: file user/libs/syscall.c, line 13.
+
+Breakpoint 5, sys_getpid () at user/libs/syscall.c:13
+13	    return (int)a0;
+GUEST after SRET
+=> 0x800096 <sys_getpid+14>:	sext.w	a0,a0
+pc             0x800096	0x800096 <sys_getpid+14>
+a0             0x2	2
+[Inferior 1 (process 1) detached]

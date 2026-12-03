@@ -1,0 +1,16 @@
+
+    size_t free_before = nr_free_pages(), used_before = kallocated();
+    const size_t sizes[] = {1, 16, 17, 4063, 4064, 4097, 8193};
+    const size_t caps[] = {16, 16, 32, 4064, 4096, 8192, 16384};
+    cprintf("ksize temporary QEMU check\n");
+    for (size_t i = 0; i < sizeof(sizes) / sizeof(sizes[0]); i++) {
+        unsigned char *buf = kmalloc(sizes[i]);
+        assert(buf != NULL && ksize(buf) == caps[i]);
+        assert(kallocated() == used_before + caps[i]);
+        buf[caps[i] - 1] = 0x5a;
+        cprintf("request %lu bytes, usable %lu bytes\n", sizes[i], ksize(buf));
+        kfree(buf);
+    }
+    assert(ksize(NULL) == 0 && kallocated() == used_before);
+    assert(nr_free_pages() == free_before);
+    cprintf("ksize checks pass.\n");

@@ -1,0 +1,21 @@
+Breakpoint 1 at 0x37c710: file /home/sui11/ostools/qemu-4.1.1/target/riscv/op_helper.c, line 38.
+Breakpoint 2 at 0x37c8b0: file /home/sui11/ostools/qemu-4.1.1/target/riscv/op_helper.c, line 75.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+[New Thread 0x7ffff7984640 (LWP 1523)]
+[New Thread 0x7ffff4fff640 (LWP 1524)]
+[Switching to Thread 0x7ffff4fff640 (LWP 1524)]
+HOST ECALL pc=0x800092 priv=0 exception=8
+#0  helper_raise_exception (env=0x555556313940, exception=8) at /home/sui11/ostools/qemu-4.1.1/target/riscv/op_helper.c:38
+#1  0x00007ffff5000124 in code_gen_buffer ()
+HOST SRET pc=0xffffffffc0200dfa priv=1 sepc=0x800096 spp=0
+#0  helper_sret (env=0x555556313940, cpu_pc_deb=18446744072637910522) at /home/sui11/ostools/qemu-4.1.1/target/riscv/op_helper.c:75
+#1  0x00007ffff5000122 in code_gen_buffer ()
+HOST SRET pc=0xffffffffc0200dfa priv=1 sepc=0x800096 spp=0
+#0  helper_sret (env=0x555556313940, cpu_pc_deb=18446744072637910522) at /home/sui11/ostools/qemu-4.1.1/target/riscv/op_helper.c:75
+#1  0x00007ffff501178f in code_gen_buffer ()
+Exception ignored in: <gdb._GdbOutputFile object at 0x7c9848256440>
+Traceback (most recent call last):
+  File "/usr/share/gdb/python/gdb/__init__.py", line 47, in flush
+    def flush(self):
+KeyboardInterrupt: 
